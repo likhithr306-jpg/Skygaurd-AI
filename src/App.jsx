@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import {
+  API_CONFIG,
   DATA_SOURCE_MODES,
   ALERT_PRIORITIES,
   validatePhysicalBounds,
@@ -116,7 +117,7 @@ export default function App() {
   const handleScenarioChange = async (newScenario) => {
     setScenario(newScenario);
     try {
-      await fetch("http://localhost:8000/scenario", {
+      await fetch(`${API_CONFIG.httpBase}/scenario`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stationId: selectedStationId, scenario: newScenario }),
@@ -183,7 +184,7 @@ export default function App() {
         },
       };
 
-      fetch("http://localhost:8000/incidents", {
+      fetch(`${API_CONFIG.httpBase}/incidents`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newIncident),

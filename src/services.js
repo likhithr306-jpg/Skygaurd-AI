@@ -9,9 +9,14 @@ export const DATA_SOURCE_MODES = {
   WEBSOCKET: "WEBSOCKET_STREAM",
 };
 
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL;
+const httpBase = configuredApiBase
+  ? new URL(configuredApiBase.includes("://") ? configuredApiBase : `https://${configuredApiBase}`).origin
+  : "http://localhost:8000";
+
 export const API_CONFIG = {
-  httpBase: "http://localhost:8000",
-  wsBase: "ws://localhost:8000",
+  httpBase,
+  wsBase: httpBase.replace(/^http/, "ws"),
   endpoints: {
     health: "/health",
     analyse: "/analyse",

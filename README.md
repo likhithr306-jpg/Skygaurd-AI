@@ -1,16 +1,29 @@
-# React + Vite
+# SkyGuard AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SkyGuard AI is a React dashboard backed by a FastAPI telemetry and anomaly-detection service.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the project directory, start the backend in one terminal:
 
-## React Compiler
+```powershell
+python -m pip install -r backend\requirements.txt
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+In a second terminal, start the frontend:
 
-## Expanding the Oxlint configuration
+```powershell
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`). The backend API documentation is at `http://localhost:8000/docs`.
+
+In PowerShell installations where `npm` is blocked by script execution policy, use `npm.cmd` in place of `npm`.
+
+## Deploy on Render
+
+The root `render.yaml` defines a public static frontend and a FastAPI backend. In Render, choose **New → Blueprint**, connect this GitHub repository, and apply the blueprint. Once both services are deployed, share the frontend service's `onrender.com` URL.
+
+The frontend reads the backend host from `VITE_API_BASE_URL`; the blueprint connects it to the API service automatically. The free backend may sleep while idle, so its first request can take a little longer. The SQLite database is local to the service and is not durable across redeploys or instance replacement.
